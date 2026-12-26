@@ -308,9 +308,9 @@ $\theta_a - \lambda c_a \le 0$, mit Gleichheit genau bei der besten Station.
 **Die Verfahren.** Mit dem Radius $\rho_a = w\sqrt{2 \ln t / n_a}$:
 $$\text{naiv: } \frac{s_a}{n_a} + \rho_a, \qquad \text{Quotient: } \frac{\min(1,\ s_a/n_a + \rho_a)}{\max(v_a/n_a - \rho_a,\ 0{,}05)}, \qquad \text{Verbrauch bekannt: } \frac{\min(1,\ s_a/n_a + \rho_a)}{c_a}.$$
 Gezogen wird der größte Index; eine nie gezogene Station hat Index unendlich, Gleichstände gewinnt die erste Station. Die Kappung $\min(1, \cdot)$ gilt nur für die Quotienten.
-Der Thompson-Quotient zieht $\tilde\theta_a \sim \text{Beta}(1 + s_a, 1 + n_a - s_a)$ und wählt das größte $\tilde\theta_a / c_a$ (**eigene Umsetzung**; verwandte Verfahren in der Literatur sind hier nicht gelesen).
+Der Thompson-Quotient zieht $\tilde\theta_a \sim \text{Beta}(1 + s_a, 1 + n_a - s_a)$ und wählt das größte $\tilde\theta_a / c_a$ (**eigene Umsetzung**; verwandt ist Budgeted Thompson Sampling von Xia u. a., arXiv 1505.00146, das auch den Verbrauch aus Beta-Verteilungen zieht; hier nicht ausgeführt).
 
-**Herkunft.** Der Quotienten-UCB ist eine eigene Umsetzung, hergeleitet aus dem LP für eine Ressource (verwandte Verfahren in der Literatur sind nicht gelesen); er liegt in der Richtung von UcbBwK (obere Schranke für den Ertrag, untere für den Verbrauch),
+**Herkunft.** Der Quotienten-UCB ist eine eigene Umsetzung, hergeleitet aus dem LP für eine Ressource; er liegt in der Richtung von UcbBwK (obere Schranke für den Ertrag, untere für den Verbrauch),
 aber ohne dessen Konstanten. LagrangeBwK wird nicht ausgeführt, und die Regret-Schranken des Kapitels werden nicht ausgewertet (Konstante unbekannt, eine Zeitgrenze fehlt in diesem Aufbau).
         """
     )

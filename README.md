@@ -26,7 +26,7 @@ Ein UCB1, das den Ertrag je Ladung maximiert, schaut nicht darauf, wie viel die 
 | N2 | 0,9 / 0,6 / 0,3 | 0,3 / 0,4 / 0,5 | 3,0 / 1,5 / 0,6 | gleich (anderer Verbrauch) |
 | S1 | 0,9 / 0,6 | 0,7 / 0,45 | 1,29 / 1,33 | verschieden, aber fast gleich |
 
-* **Verfahren:** UCB1 je Ziehung (naiv), Quotienten-UCB mit geschätztem oder bekanntem Verbrauch, Thompson-Quotient (Verbrauch bekannt, **eigene Umsetzung**; verwandte Verfahren stehen in der Literatur, hier nicht gelesen) und „erst erkunden“ (je Station 20 Ziehungen, dann feste Wahl des besten geschätzten Quotienten).
+* **Verfahren:** UCB1 je Ziehung (naiv), Quotienten-UCB mit geschätztem oder bekanntem Verbrauch, Thompson-Quotient (Verbrauch bekannt, **eigene Umsetzung**; ein verwandtes Verfahren steht unter „Quellen“) und „erst erkunden“ (je Station 20 Ziehungen, dann feste Wahl des besten geschätzten Quotienten).
 * **Gleiche Breite:** Der Vertrauensradius ist w·√(2 ln t / n); der Faktor w (**Breite**: 1, 0,5, 0,25 oder 0,125) wirkt auf naiv und beide Quotienten gleich. Thompson und „erst erkunden“ haben keinen Radius.
 
 ## Methodik
@@ -68,12 +68,12 @@ Alle Zahlen stehen in `tests/test_claims.py`. „Anteil“ ist der mittlere Pseu
 ## Quellen
 
 * A. Slivkins, *Introduction to Multi-Armed Bandits* (arXiv 1904.07272v8), Kapitel 10: Spielregel mit Ende bei Überschreitung (10.1), Claim 10.5 (der LP-Wert ist eine Obergrenze im Erwartungswert), bei einer Ressource ohne Zeitgrenze ist die beste feste Verteilung nicht besser als der beste feste Arm (Abschnitt 10.5), UcbBwK und LagrangeBwK (hier nicht ausgeführt). Die Aussage zu „erst erkunden“ bei kleinem Budget (Übung 10.1a) betrifft einen anderen Aufbau (fester Zeithorizont, zweite Ressource, eigene Instanz) und wird hier **nicht** getestet.
-* A. Badanidiyuru, R. Kleinberg, A. Slivkins, *Bandits with Knapsacks* (arXiv 1305.2545v8): nur Abschnitte 1.1 und 1.2 (Modell und Hauptergebnisse); Beweise nicht gelesen.
-* Quotienten-UCB und Thompson-Quotient sind eigene Umsetzungen, der erste hergeleitet aus dem LP für eine Ressource (in der Richtung von UcbBwK, ohne dessen Konstanten). Verwandte Verfahren stehen in der Literatur; sie sind hier nicht gelesen und nicht verglichen.
+* A. Badanidiyuru, R. Kleinberg, A. Slivkins, *Bandits with Knapsacks* (arXiv 1305.2545v8), Abschnitte 1.1 und 1.2: Modell und Hauptergebnisse; verglichen wird dort mit der optimalen dynamischen Politik.
+* Quotienten-UCB und Thompson-Quotient sind eigene Umsetzungen, der erste hergeleitet aus dem LP für eine Ressource (in der Richtung von UcbBwK, ohne dessen Konstanten). Mit dem Thompson-Quotienten verwandt ist Budgeted Thompson Sampling (Y. Xia u. a., *Thompson Sampling for Budgeted Multi-armed Bandits*, arXiv 1505.00146v1, Algorithmus 1): je Station Ertrag **und** Verbrauch aus Beta-Verteilungen ziehen und das größte Verhältnis wählen. Hier ist der Verbrauch dagegen bekannt; BTS wird nicht ausgeführt und nicht verglichen.
 
 ## Verifikation
 
-Die Suite hat 153 Tests (`pytest --collect-only -q tests`), alle bestanden auf Windows mit Python 3.14; die Linux-CI ist noch nicht gelaufen.
+Die Suite hat 153 Tests (`pytest --collect-only -q tests`), alle bestanden auf Windows mit Python 3.14 und in der Linux-CI mit Python 3.12.
 
 * **Handrechnung** (`tests/test_algorithm.py`): zwei Stationen, Vorrat 3, fester Verbrauch 3/4 und 1/4: gierig mit bekanntem θ 4 Ziehungen und 18/5, Orakel 12 Ziehungen und 6; naives UCB1 mit festen Ergebnissen Folge A B A A und 16/5. Außerdem die Zufallsquelle gegen eine Skalar-Fassung und die vektorisierten Verfahren gegen eine langsame Skalar-Fassung.
 * **Orakel** (`tests/test_oracle_budget.py`): LP-Wert gegen `scipy.optimize.linprog`, Lagrange-Preis gegen Quotient, Mischung bei zwei Größen gegen den Löser, alle Folgen der Mini-Instanz aufgezählt.
