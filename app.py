@@ -59,6 +59,19 @@ Weiter unten: die **zwei Rangfolgen**, **ein Lauf**, **300 feste Läufe**, die *
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/bandit-budget-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Lagerroboter wählt immer wieder eine **Ladestation**. Jede Ladung gelingt oder nicht und verbraucht etwas aus einem begrenzten **Vorrat**. Ist der Vorrat leer, ist Schluss.
+
+Wer nur fragt, welche Station je Ladung am häufigsten gelingt, übersieht den Verbrauch. Entscheidend ist, was eine Station **je verbrauchter Einheit** bringt. Ist die beste Station je Ladung zugleich die beste je Verbrauch, kostet es meist nichts, den Verbrauch zu übersehen. Die Demo zeigt beide Rangfolgen nebeneinander und lässt Verfahren, die auf die eine oder die andere schauen, gegen jemanden antreten, der alle Werte kennt.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/bandit-budget-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So ist die Demo aufgebaut", expanded=True):
     st.markdown(
         """
@@ -261,6 +274,21 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/bandit-budget-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind $K$ Stationen; eine Ziehung bringt einen Ertrag von null oder eins und verbraucht eine zufällige Menge aus einem Vorrat $B$. Gesucht ist eine Regel, die bis zum Aufbrauchen möglichst viel Ertrag sammelt, ohne die Erfolgswahrscheinlichkeiten und den Verbrauch vorher zu kennen.
+
+| Symbol | Bedeutung |
+|---|---|
+| $\theta_a$, $c_a$ | Erfolgswahrscheinlichkeit und mittlerer Verbrauch der Station $a$ |
+| $B$ | Vorrat, der insgesamt verbraucht werden darf |
+| $w$ | Breite: wie stark ein Verfahren wenig erprobte Stationen bevorzugt |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/bandit-budget-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben und gesucht.** $K$ Stationen; eine Ziehung an Station $a$ bringt den Ertrag $r \in \{0,1\}$ mit $E[r] = \theta_a$ und verbraucht $x \in [0,1]$ mit $E[x] = c_a$.
