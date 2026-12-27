@@ -65,7 +65,7 @@ with st.expander("💬 In einfachen Worten"):
         """
 Ein Lagerroboter wählt immer wieder eine **Ladestation**. Jede Ladung gelingt oder nicht und verbraucht etwas aus einem begrenzten **Vorrat**. Ist der Vorrat leer, ist Schluss.
 
-Wer nur fragt, welche Station je Ladung am häufigsten gelingt, übersieht den Verbrauch. Entscheidend ist, was eine Station **je verbrauchter Einheit** bringt. Ist die beste Station je Ladung zugleich die beste je Verbrauch, kostet es meist nichts, den Verbrauch zu übersehen. Die Demo zeigt beide Rangfolgen nebeneinander und lässt Verfahren, die auf die eine oder die andere schauen, gegen jemanden antreten, der alle Werte kennt.
+Wer nur fragt, welche Station je Ladung am häufigsten gelingt, übersieht den Verbrauch. Entscheidend ist, was eine Station **je verbrauchter Einheit** bringt. Ist die beste Station je Ladung zugleich die beste je Verbrauch, kostet es in den meisten Messungen nichts, den Verbrauch zu übersehen. Die Demo zeigt beide Rangfolgen nebeneinander und lässt Verfahren, die auf die eine oder die andere schauen, gegen jemanden antreten, der alle Werte kennt.
 
 [Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/bandit-budget-erklaert.html)
         """
